@@ -1,12 +1,15 @@
+import 'dotenv/config';
 import Fastify from 'fastify';
 import websocket from '@fastify/websocket';
-import dotenv from 'dotenv';
-
-dotenv.config();
+import { orderRoutes } from './api/orders.controller';
+import { orderSocket } from './websocket/orders.socket';
+import './queue/order.worker';
 
 const app = Fastify({ logger: true });
 
 app.register(websocket);
+app.register(orderRoutes);
+app.register(orderSocket);
 
 app.get('/health', async () => {
   return { status: 'ok' };
