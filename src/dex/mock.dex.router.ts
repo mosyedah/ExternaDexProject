@@ -5,7 +5,7 @@ const basePrice = 100; // arbitrary base
 
 export class MockDexRouter {
   async getRaydiumQuote(order: Order) {
-    await sleep(20000);
+    await sleep(200);
     return {
       dex: 'raydium',
       price: basePrice * (0.98 + Math.random() * 0.04),
@@ -14,7 +14,7 @@ export class MockDexRouter {
   }
 
   async getMeteoraQuote(order: Order) {
-    await sleep(20000);
+    await sleep(200);
     return {
       dex: 'meteora',
       price: basePrice * (0.98 + Math.random() * 0.04),

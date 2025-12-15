@@ -12,4 +12,7 @@ export interface Order {
   tokenOut: string;
   amount: number;
   status: OrderStatus;
+
+  // optional from user side
+  expectedPrice?: number;
 }
