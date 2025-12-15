@@ -1,6 +1,6 @@
 import { FastifyInstance } from 'fastify';
 import { getOrder } from '../services/order.redis';
-import { orderSubscribers } from '../services/order.store';
+import { orderSubscribers } from '../services/order.subscribers';
 
 export async function orderSocket(app: FastifyInstance) {
   app.get(

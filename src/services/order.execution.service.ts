@@ -1,9 +1,12 @@
-import { orderSubscribers } from './order.store';
 import { Order, OrderStatus } from './order.types';
 import { MockDexRouter } from '../dex/mock.dex.router';
 import { updateOrder } from './order.redis';
+import { OrderNotifier } from './order.notifier';
+
+
 
 const router = new MockDexRouter();
+
 
 async function emit(
   orderId: string,
@@ -11,23 +14,14 @@ async function emit(
   message: string,
   data?: any
 ) {
-  // storing status + execution data in Redis at each step
   await updateOrder(orderId, {
     status,
     ...(data ?? {})
   });
 
-  const payload = JSON.stringify({
-    orderId,
-    status,
-    message,
-    data,
-    timestamp: Date.now()
-  });
-
-  // ✅ WS subscribers are still in memory
-  orderSubscribers.get(orderId)?.forEach(ws => ws.send(payload));
+  OrderNotifier.notify(orderId, status, message, data);
 }
+
 
 export class OrderExecutionService {
   static async start(order: Order) {
@@ -41,6 +35,18 @@ export class OrderExecutionService {
       ]);
 
       const best = r.price >= m.price ? r : m;
+	// Slippage protection, 5% or less is okay
+if (order.expectedPrice !== undefined) { // if user dont give expected price, any price is okay
+const slippagePct =
+  (Math.abs(best.price - order.expectedPrice) / order.expectedPrice) * 100;
+
+
+  if (slippagePct > 5) {
+    throw new Error(
+      `Slippage tolerance exceeded (${slippagePct.toFixed(2)}%)`
+    );
+  }
+}
       await emit(order.id, 'routing', `Routed to ${best.dex}`, { quotes: { r, m } });
 
       await emit(order.id, 'building', 'Building transaction');

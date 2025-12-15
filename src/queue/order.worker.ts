@@ -4,6 +4,8 @@ import { OrderExecutionService } from '../services/order.execution.service';
 import { getOrder, deleteOrder } from '../services/order.redis';
 import { saveFinalOrder } from '../services/order.history';
 import { updateOrder } from '../services/order.redis';
+import { OrderNotifier } from '../services/order.notifier';
+
 
 const worker = new Worker(
   'order-execution',
@@ -13,6 +15,14 @@ const worker = new Worker(
     // initial read
     const order = await getOrder(job.data.orderId);
     if (!order) throw new Error('Order not found');
+
+	// if a different woker pulls submitted transaction
+	if (order.status === 'TX_SUBMITTED') {
+  	// In demo, i don't poll for confirmation.
+ 	// In production, a poller would handle this state.
+  	console.log(`Order ${order.id} already submitted, skipping execution`);
+  	return;
+	}
 
     // execute (updates Redis internally)
     await OrderExecutionService.start(order);
@@ -45,10 +55,18 @@ worker.on('failed', async (job, err) => {
   if (!order) return;
 
   await updateOrder(orderId, { status: 'failed' });
+const failedOrder = await getOrder(orderId);
+if (!failedOrder) return;
 
-  await saveFinalOrder(order, {
-    error: err.message
-  });
+await saveFinalOrder(failedOrder, {
+  error: err.message
+});
+  OrderNotifier.notify(
+    orderId,
+    'failed',
+    'Order execution failed',
+    { error: err.message }
+  );
 // remove from rdis after 3 fails
   await deleteOrder(orderId);
 });

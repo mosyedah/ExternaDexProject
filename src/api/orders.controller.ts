@@ -13,6 +13,7 @@ export async function orderRoutes(app: FastifyInstance) {
       tokenIn: body.tokenIn ?? 'SOL',
       tokenOut: body.tokenOut ?? 'USDC',
       amount: body.amount ?? 1,
+	expectedPrice : body.expectedPrice ?? 0,
       status: 'pending'
     };
 

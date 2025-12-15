@@ -23,6 +23,12 @@ export class MockDexRouter {
   }
 
   async executeSwap(dex: string) {
+if (process.env.ENABLE_RANDOM_FAIL === 'true') { // random dex side failures
+  if (Math.random() < 0.1) {
+    throw new Error('Random DEX execution failure');
+  }
+}
+
     await sleep(2000 + Math.random() * 1000);
     return {
       txHash: `0x${Math.random().toString(16).slice(2)}`,
