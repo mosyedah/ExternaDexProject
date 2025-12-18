@@ -5,7 +5,7 @@ const basePrice = 100; // arbitrary base
 
 export class MockDexRouter {
   async getRaydiumQuote(order: Order) {
-    await sleep(200);
+    await sleep(400);
     return {
       dex: 'raydium',
       price: basePrice * (0.98 + Math.random() * 0.04),
@@ -14,7 +14,7 @@ export class MockDexRouter {
   }
 
   async getMeteoraQuote(order: Order) {
-    await sleep(200);
+    await sleep(400);
     return {
       dex: 'meteora',
       price: basePrice * (0.98 + Math.random() * 0.04),
@@ -29,7 +29,7 @@ if (process.env.ENABLE_RANDOM_FAIL === 'true') { // random dex side failures
   }
 }
 
-    await sleep(2000 + Math.random() * 1000);
+    await sleep(1000 + Math.random() * 1000);
     return {
       txHash: `0x${Math.random().toString(16).slice(2)}`,
     };

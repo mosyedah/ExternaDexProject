@@ -50,7 +50,23 @@ const worker = new Worker(
 );
 
 worker.on('failed', async (job, err) => {
-  const orderId = job.data.orderId;
+  if (!job) return;
+
+  const { orderId } = job.data;
+  const attemptsMade = job.attemptsMade;
+  const maxAttempts = job.opts.attempts ?? 1;
+
+  // Only act on FINAL failure
+  if (attemptsMade < maxAttempts) {
+    console.log(
+      `Order ${orderId} failed attempt ${attemptsMade}/${maxAttempts}, retrying...`
+    );
+    return;
+  }
+
+  
+
+// const orderId = job.data.orderId;
   const order = await getOrder(orderId);
   if (!order) return;
 

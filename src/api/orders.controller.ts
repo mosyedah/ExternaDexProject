@@ -3,6 +3,8 @@ import { v4 as uuidv4 } from 'uuid';
 import { Order } from '../services/order.types';
 import { orderQueue } from '../queue/order.queue';
 import { saveOrder } from '../services/order.redis';
+import { getLatestOrders } from '../services/order.history';
+
 
 export async function orderRoutes(app: FastifyInstance) {
   app.post('/api/orders/execute', async (req, reply) => {
@@ -32,5 +34,11 @@ export async function orderRoutes(app: FastifyInstance) {
 );
 
     return reply.send({ orderId: order.id });
+  });
+
+  //  completed orders API
+  app.get('/api/orders/completed', async (_, reply) => {
+    const orders = await getLatestOrders(10);
+    return reply.send(orders);
   });
 }

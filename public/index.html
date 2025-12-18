@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>DEX Order Console</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Form -->
+  <section class="order-form">
+    <h2>Place Order</h2>
+
+    <form id="orderForm">
+      <select id="tokenIn" required>
+        <option value="SOL">SOL</option>
+        <option value="ETH">ETH</option>
+        <option value="BTC">BTC</option>
+      </select>
+
+      <select id="tokenOut" required>
+        <option value="USDC">USDC</option>
+        <option value="USDT">USDT</option>
+      </select>
+
+      <input
+        type="number"
+        id="amount"
+        min="1"
+        placeholder="Amount"
+        required
+      />
+
+      <input
+        type="number"
+        id="expectedPrice"
+        placeholder="Expected Price"
+        required
+      />
+
+      <button type="submit">Place Order</button>
+    </form>
+  </section>
+
+  <!-- Tables -->
+  <section class="tables">
+    <div class="table-container">
+      <h3>Processing Orders</h3>
+      <table id="processingTable">
+  <thead>
+    <tr>
+      <th>Order ID</th>
+      <th>In</th>
+      <th>Out</th>
+      <th>Amount</th>
+      <th>Status</th>
+      <th>Message</th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table>
+
+    </div>
+
+    <div class="table-container">
+      <h3>Completed Orders (Latest 10)</h3>
+<table id="completedTable">
+  <thead>
+    <tr>
+      <th>Order ID</th>
+      <th>In</th>
+      <th>Out</th>
+      <th>Amount</th>
+      <th>Status</th>
+      <th>Failure Reason</th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table>
+
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -29,3 +29,25 @@ export async function saveFinalOrder(
     ]
   );
 }
+
+export async function getLatestOrders(limit = 10) {
+  const result = await pg.query(
+    `
+    SELECT
+      id,
+      token_in     AS "tokenIn",
+      token_out    AS "tokenOut",
+       amount,
+      status,
+      error,
+      created_at   AS "createdAt"
+    FROM orders_history
+    ORDER BY created_at DESC
+    LIMIT $1
+    `,
+    [limit]
+  );
+
+  return result.rows;
+}
+
