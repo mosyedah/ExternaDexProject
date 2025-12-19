@@ -38,7 +38,7 @@ export class OrderExecutionService {
 	// Slippage protection, 5% or less is okay
 if (order.expectedPrice !== undefined) { // if user dont give expected price, any price is okay
 const slippagePct =
-  (Math.abs(best.price - order.expectedPrice) / order.expectedPrice) * 100;
+  ((best.price - order.expectedPrice) / order.expectedPrice) * 100;
 
 
   if (slippagePct > 5) {
@@ -59,7 +59,7 @@ const slippagePct =
         txHash: exec.txHash
       });
     } catch (e: any) {
-      await emit(order.id, 'building', 'Some Error occurred, may retry');
+      await emit(order.id, 'retrying', 'Execution failed, may retry');
 	throw e;
     }
   }

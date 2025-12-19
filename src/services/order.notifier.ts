@@ -7,7 +7,15 @@ export class OrderNotifier {
     status: OrderStatus,
     message: string,
     data?: any
-  ) {
+  ) 
+  
+  {
+        // Logging socket notification
+    console.log(
+      `[ORDER ${orderId}] [${status.toUpperCase()}] ${message}`,
+      data ?? ''
+    );
+
     const payload = JSON.stringify({
       orderId,
       status,

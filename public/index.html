@@ -8,7 +8,20 @@
 <body>
   <!-- Top Form -->
   <section class="order-form">
-    <h2>Place Order</h2>
+    <h2>Place Buy Order</h2>
+
+    <p class="order-info">
+  This is a <strong>Buy order</strong>. Your order will execute at the best
+  available market price.
+  <br />
+  In test mode, market prices are random and in range between <strong>98 and 102</strong>.
+  <br />
+  If the execution price is <strong>lower than or equal to</strong> your
+  expected price, the order will succeed.
+  <br />
+  If the execution price exceeds your expected price by more than
+  <strong>5%</strong>, the order will fail due to slippage protection.
+</p>
 
     <form id="orderForm">
       <select id="tokenIn" required>
@@ -65,15 +78,17 @@
       <h3>Completed Orders (Latest 10)</h3>
 <table id="completedTable">
   <thead>
-    <tr>
-      <th>Order ID</th>
-      <th>In</th>
-      <th>Out</th>
-      <th>Amount</th>
-      <th>Status</th>
-      <th>Failure Reason</th>
-    </tr>
-  </thead>
+  <tr>
+    <th>Order ID</th>
+    <th>In</th>
+    <th>Out</th>
+    <th>Amount</th>
+    <th>Status</th>
+    <th>Dex</th>
+    <th>Executed Price</th>
+    <th>Failure Reason</th>
+  </tr>
+</thead>
   <tbody></tbody>
 </table>
 

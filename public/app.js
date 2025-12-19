@@ -44,7 +44,12 @@ function addProcessingRow(orderId, data) {
 }
 
 function openSocket(orderId) {
-  const ws = new WebSocket(`ws://${location.host}/ws/orders/${orderId}`);
+  const protocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+const ws = new WebSocket(
+  `${protocol}//${location.host}/ws/orders/${orderId}`
+);
+
+  // const ws = new WebSocket(`ws://${location.host}/ws/orders/${orderId}`);
   sockets.set(orderId, ws);
 
   ws.onmessage = event => {
@@ -65,6 +70,7 @@ function openSocket(orderId) {
   };
 }
 
+
 // Poll completed orders
 setInterval(fetchCompletedOrders, 4000);
 
@@ -77,13 +83,22 @@ async function fetchCompletedOrders() {
   for (const o of orders) {
     const row = document.createElement('tr');
    row.innerHTML = `
-      <td>${o.id}</td>
-      <td>${o.tokenIn}</td>
-      <td>${o.tokenOut}</td>
-      <td>${o.amount}</td>
-      <td>${o.status}</td>
-      <td>${o.status === 'failed' ? o.error ?? '-' : '-'}</td>
-    `;
+    <td>${o.id}</td>
+    <td>${o.tokenIn}</td>
+    <td>${o.tokenOut}</td>
+    <td>${o.amount}</td>
+    <td>${o.status}</td>
+    <td>${o.dex}</td>
+    <td>${o.status === 'confirmed' ? format4Decimals(o.executedPrice) : '-'}</td>
+    <td>${o.status === 'failed' ? o.error ?? '-' : '-'}</td>
+  `;
+
     completedBody.appendChild(row);
   }
+
+  function format4Decimals(value) {
+  if (value === null || value === undefined) return '-';
+  return Number(value).toFixed(4);
+}
+
 }

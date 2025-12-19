@@ -6,6 +6,9 @@ import { saveFinalOrder } from '../services/order.history';
 import { updateOrder } from '../services/order.redis';
 import { OrderNotifier } from '../services/order.notifier';
 
+console.log(
+  `Order worker booted | PID=${process.pid} | time=${new Date().toISOString()}`
+);
 
 const worker = new Worker(
   'order-execution',
@@ -17,7 +20,7 @@ const worker = new Worker(
     if (!order) throw new Error('Order not found');
 
 	// if a different woker pulls submitted transaction
-	if (order.status === 'TX_SUBMITTED') {
+	if (order.status === 'SUBMITTED') {
   	// In demo, i don't poll for confirmation.
  	// In production, a poller would handle this state.
   	console.log(`Order ${order.id} already submitted, skipping execution`);
@@ -45,7 +48,11 @@ const worker = new Worker(
   },
   {
     connection: redisWorker,
-    concurrency: 10
+    concurrency: 10,
+    limiter: {
+      max: 100,
+      duration: 60_000 // 100 jobs per 60 seconds
+    }
   }
 );
 
