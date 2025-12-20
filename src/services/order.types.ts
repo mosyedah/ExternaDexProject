@@ -4,6 +4,7 @@ export type OrderStatus =
   | 'building'
   | 'submitted'
   | 'confirmed'
+  | 'retrying'
   | 'failed';
 
 export interface Order {

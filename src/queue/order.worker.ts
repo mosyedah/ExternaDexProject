@@ -20,7 +20,7 @@ const worker = new Worker(
     if (!order) throw new Error('Order not found');
 
 	// if a different woker pulls submitted transaction
-	if (order.status === 'SUBMITTED') {
+	if (order.status === 'submitted') {
   	// In demo, i don't poll for confirmation.
  	// In production, a poller would handle this state.
   	console.log(`Order ${order.id} already submitted, skipping execution`);
